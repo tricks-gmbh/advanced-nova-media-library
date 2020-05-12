@@ -85,6 +85,10 @@ export default {
     open: {
       default: false,
       type: Boolean
+      },
+      collection: {
+        default: null,
+        type: String
     }
   },
   computed: {
@@ -133,7 +137,7 @@ export default {
         .get(
           `/nova-vendor/ebess/advanced-nova-media-library/media`,
           {
-            params: this.requestParams
+            params: Object.assign(this.requestParams, { collection: this.collection })
           }
         )
     }

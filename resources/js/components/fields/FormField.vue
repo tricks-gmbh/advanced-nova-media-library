@@ -2,7 +2,7 @@
   <component :is="field.fullSize ? 'FullWidthField' : 'DefaultField'" :field="field" :errors="errors" :show-help-text="showHelpText">
     <template #field>
       <div :class="{'px-8 pt-6': field.fullSize}">
-        <gallery slot="value" ref="gallery" v-if="hasSetInitialValue"
+        <gallery slot="value" ref="gallery" v-if="hasSetInitialValue && !field.disableAddingNewMedia"
                  v-model="value" :editable="!field.readonly" :removable="field.removable" custom-properties :field="field" :multiple="field.multiple" :uploads-to-vapor="field.uploadsToVapor"
                  :has-error="hasError" :first-error="firstError"/>
 
@@ -10,7 +10,8 @@
           <OutlineButton type="button" class="mt-2" @click.prevent="existingMediaOpen = true">
             {{ openExistingMediaLabel }}
           </OutlineButton>
-          <existing-media :open="existingMediaOpen" @close="existingMediaOpen = false" @select="addExistingItem"/>
+          <existing-media :open="existingMediaOpen" @close="existingMediaOpen = false" @select="addExistingItem"
+                          :collection="this.field.filterExistingMediaByCollection" :filter-by-collection="this.field.filterExistingMediaByCollection" />
         </div>
         <help-text
           class="error-text mt-2 text-danger"
@@ -70,7 +71,6 @@ export default {
       this.value = value;
       this.hasSetInitialValue = true;
     },
-
     /**
      * Fill the given FormData object with the field's internal value.
      */

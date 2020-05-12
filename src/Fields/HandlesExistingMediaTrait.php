@@ -19,6 +19,14 @@ trait HandlesExistingMediaTrait
         return $this->withMeta(['existingMedia' => (bool) config('nova-media-library.enable-existing-media')]);
     }
 
+    public function disableAddingNewMedia(): self {
+        return $this->withMeta(['disableAddingNewMedia' => true]);
+    }
+
+    public function filterExistingMediaByCollection(string $collection): self {
+        return $this->withMeta(['filterExistingMediaByCollection' => $collection]);
+    }
+
     private function addExistingMedia(NovaRequest $request, $data, HasMedia $model, string $collection, Collection $medias): Collection
     {
         $addedMediaIds = $medias->pluck('id')->toArray();
